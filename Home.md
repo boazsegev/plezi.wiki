@@ -129,7 +129,7 @@ listen
 route "*" , ReWriteController
 
 route /^\/[\d\+\-\*\/\(\)\.]+$/ do |request, response|
-	message = (params[:locale] == :fr) ? "La solution est" : "My Answer is"
+	message = (request.params[:locale] == :fr) ? "La solution est" : "My Answer is"
 	response.body << "#{message}: #{eval(request.path[1..-1])}"
 end
 
