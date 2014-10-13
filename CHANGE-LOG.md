@@ -27,7 +27,9 @@ listen root: file_root: File.expand_path(File.join(Dir.pwd, 'public'))
 ```
 
 fix: I18n support
+
 fix: ActiveRecord Tasks
+
 fix: Static file services
 
 ***
