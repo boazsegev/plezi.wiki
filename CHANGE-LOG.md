@@ -2,7 +2,7 @@ Change log v.0.3.1
 
 fix: the send_data method now sets the content-type that was set by the caller (was sending 'application/pdf' for some historic testing reason).
 
-feature removed (CODE BREAKER): removed the default_content_type method and settings - this is too much of a trouble prone feature...
+fix: default encoding should now work as intended.
 
 feature: Enabled path rewrites to effect router - see the advanced features in the wiki home for how to apply this powerful feature. Notice that re-writing is done using the `request.path_info` variable - the `request.path` method is a read only method.
 
