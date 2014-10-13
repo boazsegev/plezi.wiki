@@ -125,7 +125,7 @@ end
 
 listen
 
-route "*" , SuperController
+route "*" , ReWriteController
 
 route /^\/[\d\+\-\*\/\(\)\.]+$/ do |request, response|
 	message = (params[:locale] == :fr) ? "La solution est" : "My Answer is"
