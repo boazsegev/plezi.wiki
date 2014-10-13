@@ -1,4 +1,4 @@
-Change log v.0.3.0 (not yet published)
+Change log v.0.3.0
 
 This release breaks old code!
 
@@ -26,11 +26,13 @@ listen root: file_root: File.expand_path(File.join(Dir.pwd, 'public'))
 # routes
 ```
 
-fix: I18n support
+fix: Static file services
+
+fix, update: I18n support
 
 fix: ActiveRecord Tasks
 
-fix: Static file services
+update: Haml support
 
 ***
 
