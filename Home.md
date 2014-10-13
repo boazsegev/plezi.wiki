@@ -96,12 +96,13 @@ require 'thin'
 class ReWriteController
 	# using the before filter and regular expressions to make some changes.
 	def before
-		result = request.match /^\/(en|fr)(\/?.*)/
+		result = request.path.match /^\/(en|fr)(\/?.*)/
 		if result
 			params["locale"] = result[1].to_sym
 			request.path_info = result[2]
 		end
 		return false
+	end
 end
 
 class Controller
@@ -110,7 +111,7 @@ class Controller
 		"Hello World!"
 	end
 	def show
-		"Vous êtes à la recherche d' : #{params[:id]}" if params[:locale] == :fr
+		return "Vous êtes à la recherche d' : #{params[:id]}" if params[:locale] == :fr
 		"You're looking for: #{params[:id]}"
 	end
 	def debug
