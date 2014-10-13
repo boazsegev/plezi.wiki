@@ -93,37 +93,44 @@ require 'pry'
 require 'anorexic'
 require 'thin'
 
-class SuperController
+class ReWriteController
 	# using the before filter and regular expressions to make some changes.
 	def before
-		params[:added_param] = " user id" if request.path.match /^\/users\/[^\/]+\/?$/
+		result = request.match /^\/(en|fr)(\/?.*)/
+		if result
+			params["locale"] = result[1].to_sym
+			request.path_info = result[2]
+		end
 		return false
-	end
 end
 
 class Controller
 	def index
+		return "Bonjour le monde!" if params[:locale] == :fr
 		"Hello World!"
 	end
 	def show
-		"You're looking for#{params[:added_param]}: #{params[:id]}"
+		"Vous êtes à la recherche d' : #{params[:id]}" if params[:locale] == :fr
+		"You're looking for: #{params[:id]}"
 	end
 	def debug
 		binding.pry
 		true
 	end
 	def delete
+		"Mon Dieu! Mon français est mauvais!" if params[:locale] == :fr
 		"did you try /#{params["id"]}/?_method=delete"
 	end
 end
 
 listen
 
-route /^\/[\d\+\-\*\/\(\)\.]+$/ do |request, response|
-	response.body << "My Answer is #{eval(request.path[1..-1])}"
-end
-
 route "*" , SuperController
+
+route /^\/[\d\+\-\*\/\(\)\.]+$/ do |request, response|
+	message = (params[:locale] == :fr) ? "La solution est" : "My Answer is"
+	response.body << "#{message}: #{eval(request.path[1..-1])}"
+end
 
 route "/users" , Controller
 
