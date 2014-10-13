@@ -89,6 +89,10 @@ since Routes can overlap and even be defined using Regexp, we can manage our own
 here's some food for thought:
 
 ```ruby
+require 'pry'
+require 'anorexic'
+require 'thin'
+
 class SuperController
 	def before
 		# using the before filter and regular expressions to make some changes.
