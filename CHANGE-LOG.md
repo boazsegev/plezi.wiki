@@ -4,7 +4,7 @@ Change log v.0.3.1
 
 **fix**: the send_data method now sets the content-type that was set by the caller (was sending 'application/pdf' for some historic testing reason).
 
-**fix**: default encoding should now work as intended.
+**fix**: default encoding should now work as intended and all incoming requests should be encoded before being processed. defaults to 'utf-8' use: `Anorexic.default_encoding = 'foo'` to change.
 
 **feature**: Enabled path rewrites to effect router - see the advanced features in the wiki home for how to apply this powerful feature. Notice that re-writing is done using the `request.path_info` variable - the `request.path` method is a read only method.
 
