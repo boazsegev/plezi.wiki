@@ -24,19 +24,19 @@ or, add an encrypted service and a description of the `/people` behind your web 
 require 'anorexic'
 
 # set up a non-secure service on port 80
-listen 80, file_root: File.expand_path(Dir.pwd, 'public')
+listen 80, root: File.expand_path(Dir.pwd, 'public')
 
 # set up a encrypted service on port 443, works only with some servers (i.e. thin, webrick)
-listen 443, server: 'thin', ssl_self: true, file_root: File.expand_path(Dir.pwd, 'public') 
+listen 443, server: 'thin', ssl_self: true, root: File.expand_path(Dir.pwd, 'public') 
 
 shared_route('/people') { |req, res| res.body << "I made this :-)" }
 ```
 
-## an MVC RESTful framework for web app
+## an MVC RESTful framework for web apps
 
 seems like a lot of capital letters, but our hungry Anorexic will eat them up with ease.
 
-let's write a controller class (that's the MVC part where Anorexic):
+let's write a controller class (that's the MVC part):
 
 ```ruby
 class Controller
@@ -82,5 +82,48 @@ Nice, right?
 
 We thought so - so here we are.
 
+## what about advanced features?
 
+since Routes can overlap and even be defined using Regexp, we can manage our own great magic classes without having an overweight app.
 
+here's some food for thought:
+
+```ruby
+class SuperController
+	def before
+		# using the before filter and regular expressions to make some changes.
+		params[:added_param] = " user id" if request.path.match /^\/users\/[^\/]+\/?$/
+		return false
+	end
+end
+
+class Controller
+	def index
+		"Hellow World!"
+	end
+	def show
+		"You're looking for#{params[:added_param]}: #{params[:id]}"
+	end
+	def debug
+		binding.pry
+		true
+	end
+	def delete
+		"did you try /#{params["id"]}/?_method=delete"
+	end
+end
+
+listen
+
+route /^\/[\d\+\-\*\/]+$/ do |request, response|
+	response.body << "My Answer is #{eval(request.path[1..-1])}"
+end
+
+route "*" , SuperController
+
+route "/users" , Controller
+
+route "/" , Controller
+```
+
+Do we have your attention now?
