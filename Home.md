@@ -15,7 +15,7 @@ Here is a basic web server in two lines of code:
 require 'anorexic'
 
 # set up a non-secure service on port 80
-listen 80, file_root: File.expand_path(Dir.pwd, 'public')
+listen 80, root: File.expand_path(Dir.pwd, 'public')
 ```
 
 or, add an encrypted service and a description of the `/people` behind your web app:
