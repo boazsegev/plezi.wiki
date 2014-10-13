@@ -103,7 +103,7 @@ end
 
 class Controller
 	def index
-		"Hellow World!"
+		"Hello World!"
 	end
 	def show
 		"You're looking for#{params[:added_param]}: #{params[:id]}"
