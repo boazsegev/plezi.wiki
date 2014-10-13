@@ -94,8 +94,8 @@ require 'anorexic'
 require 'thin'
 
 class SuperController
+	# using the before filter and regular expressions to make some changes.
 	def before
-		# using the before filter and regular expressions to make some changes.
 		params[:added_param] = " user id" if request.path.match /^\/users\/[^\/]+\/?$/
 		return false
 	end
