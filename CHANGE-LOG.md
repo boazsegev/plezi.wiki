@@ -25,6 +25,11 @@ listen root: file_root: File.expand_path(File.join(Dir.pwd, 'public'))
 
 # routes
 ```
+
+fix: I18n support
+fix: ActiveRecord Tasks
+fix: Static file services
+
 ***
 
 Change log v.0.2.1
