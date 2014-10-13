@@ -1,3 +1,32 @@
+Change log v.0.3.0 (not yet published)
+
+This release breaks old code!
+
+Re-written the RackServer class and moved more logic to middleware (request re-encoding, static file serving, index file serving, 404 error handling and exception handling are now done through middleware).
+
+Proc safety feature is discarded for now - if you use `return` within a dynamic Ruby Proc, you WILL get an exception - just like Ruby intended you to.
+
+File services can now be set up only through the listen call and directory listing is off *(I'm thinking of writing my own middleware for that, as the Rack::Directory seems to break apart or maybe I don't understand how to use it).
+
+so, code that looked like this:
+
+```
+listen
+
+# routes
+
+route '*', file_root: File.expand_path(File.join(Dir.pwd, 'public'))
+```
+
+should now look like this:
+
+```
+listen root: file_root: File.expand_path(File.join(Dir.pwd, 'public'))
+
+# routes
+```
+***
+
 Change log v.0.2.1
 
 Updated some SSL features so that Thin SSL is initialized.
@@ -5,6 +34,8 @@ Updated some SSL features so that Thin SSL is initialized.
 Support for SSL features is still very basic, as there isn't much documentation and each server handles the initialization somewhat differently (at times extremely differently).
 
 some minor bug fixes.
+
+***
 
 Change log v.0.2.0
 
