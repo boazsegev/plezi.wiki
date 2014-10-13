@@ -119,7 +119,7 @@ end
 
 listen
 
-route /^\/[\d\+\-\*\/]+$/ do |request, response|
+route /^\/[\d\+\-\*\/\(\)]+$/ do |request, response|
 	response.body << "My Answer is #{eval(request.path[1..-1])}"
 end
 
@@ -129,5 +129,11 @@ route "/users" , Controller
 
 route "/" , Controller
 ```
+
+try:
+* http://localhost:3000/
+* http://localhost:3000/users
+* http://localhost:3000/users/hello
+* http://localhost:3000/(5+5*20-15)/90
 
 Do we have your attention now?
