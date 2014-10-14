@@ -4,7 +4,7 @@ Change log v.0.3.1
 
 **fix**: the send_data method now sets the content-type that was set by the caller (was sending 'application/pdf' for some historic testing reason).
 
-**fix/feature**: using the 'rack-utf8_sanitizer' gem to correctly encode requests into utf-8 encoding.
+**known-bug**: utf-8 encoding enforcement doesn't work. trying to use the 'rack-utf8_sanitizer' gem to correctly encode requests into utf-8 encoding. still working on it.
 
 **feature**: Enabled path rewrites to effect router - see the advanced features in the wiki home for how to apply this powerful feature. Notice that re-writing is done using the `request.path_info` variable - the `request.path` method is a read only method.
 
