@@ -1,4 +1,4 @@
-# Anorexic
+# Anorexic (Pre 0.5.2 - read the ReadMe for updated info)
 
 A thin, lightweight, barebones, mutli-threaded Ruby alternative to Rails (ROR) and Sinatra frameworks... so thin, it's anorexic!
 
