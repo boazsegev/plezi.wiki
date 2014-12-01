@@ -157,7 +157,7 @@ When someone will visit the root of our application (which is also the '_root_' 
 
 We just need to remember to create a 'chat' template file (`chat.html.erb` or `chat.html.haml`)... but that's for later.
 
-####Telling people who made this cool app!
+####Telling people that we made this cool app!
 
 there is a secret web convention that allows developers to _sign_ their work by answering the `/people` path with plain text and the names of the people who built the site...
 
@@ -177,7 +177,7 @@ Just like we already discovered, returning a String object (the last line of the
 
 ###The Controller - live input and pushing data (WebSockets)
 
-We are building as advanced application here - this is _not_ another 'hello world' - lets start exploring the advanced stuff.
+We are building an advanced application here - this is _not_ another 'hello world' - lets start exploring the advanced stuff.
 
 ####Supporting WebSockets
 
@@ -284,7 +284,7 @@ Did you notice the difference between WebSocket responses and HTTP?
 In WebSockets, we don't automatically send string data (this is safeguard) and we must use the `<<` method to add data to the response stream.
 
 
-####Telling people we left the chatroom
+####Telling people that we left the chatroom
 
 Another feature we want to put in, is letting people know when someone enters or leaves the chatroom.
 
@@ -503,7 +503,9 @@ Let us create a new file, and save it at `views/chat.html.erb` - this is our tem
 
 `.erb` files allow us to write HTML like files with Ruby code inside. We could also use Haml (which has a nicer syntax), but for now we will keep things symple... so simple, in fact, we will start with no Ruby code inside.
 
-Copy and paste the following into your `./app/views/chat.html.erb` file (I'll explain the code in a bit):
+Copy and paste the following into your `views/chat.html.erb` file - the `views` folder is the one we defined for the `templates` in the Anorexic service options - remember?
+
+Anyway, here's the HTML code, copy it and I'll explain the code in a bit:
 
 ```html
 <!DOCTYPE html>
