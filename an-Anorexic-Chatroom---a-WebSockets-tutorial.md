@@ -4,7 +4,7 @@ Using Anorexic, anyone can easily create a web application that has advanced fea
 
 The chatroom application is a great way to introduce these advanced features and the Anorexic framework.
 
-###First we do, then we listen
+###Coding is the way to discover Anorexic
 
 When I was little, my father tried to teach me to swim... in other words, he throw me in the pool and let the chips fall where they may.
 
