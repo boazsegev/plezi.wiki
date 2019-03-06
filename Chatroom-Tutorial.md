@@ -4,7 +4,7 @@ Using Plezi, anyone can easily create a web application that has advanced featur
 
 The chatroom application is a great way to discover these advanced features and the Plezi framework's native WebSocket support.
 
-###Coding is the way to discover Plezi
+### Coding is the way to discover Plezi
 
 When I was little, my father tried to teach me to swim... in other words, he throw me in the pool and let the chips fall where they may.
 
@@ -12,7 +12,7 @@ I was on the verge of drowning for the first few weeks, but looking back I am ve
 
 So let's start with getting wet - writing the code - and then maybe refine our understanding a bit by taking the code apart.
 
-###Before we start - installing Plezi
+### Before we start - installing Plezi
 
 I assume that you have already [installed Ruby with RubyGems](https://www.ruby-lang.org/en/installation/), if not, do it now. I recommend [installing Ruby and RubyGems using rvm](http://rvm.io/rvm/install).
 
@@ -30,7 +30,7 @@ $ sudo gem install plezi
 
 That's it.
 
-##The Ruby Code (chatroom server)
+## The Ruby Code (chatroom server)
 
 We can create an Plezi application using the `$ plezi new myapp` command, but that's too easy - we want it hardcore.
 
@@ -117,11 +117,11 @@ Plezi uses a common special parameter called 'id' to help with all this magic...
 route '/(:id)', ChatController
 ```
 
-###The Controller - serving regular data (HTTP)
+### The Controller - serving regular data (HTTP)
 
 Let's take a deeper look into our controller and start filling it in...
 
-####serving the main html template file (index)
+#### serving the main html template file (index)
 
 The first thing we want our controller to do, is to serve the HTML template we will write later on. We will use a template so we can add stuff later, maybe.
 
@@ -160,17 +160,17 @@ class ChatController
 end
 ```
 
-When someone will visit the root of our application (which is also the '_root_' of our controller), they will get the our ChatController#index method. 
+When someone will visit the root of our application (which is also the '_root_' of our controller), they will get our ChatController#index method. 
 
 We just need to remember to create a 'chat' template file (`chat.html.erb` or `chat.html.haml`)... but that's for later.
 
-####Telling people that we made this cool app!
+#### Telling people that we made this cool app!
 
 there is a secret web convention that allows developers to _sign_ their work by answering the `/people` path with plain text and the names of the people who built the site...
 
 With Plezi, that's super easy.
 
-Since out ChatController is at the root of ou application, let's add a `people` method to our ChatController:
+Since our ChatController is at the root of our application, let's add a `people` method to our ChatController:
 
 ```ruby
 def people
@@ -178,19 +178,19 @@ def people
 end
 ```
 
-Plezi uses the 'id' parameter to recognize special paths as well as for it's RESTful support. Now, anyone visiting '/people' will reach our ChatController#people method.
+Plezi uses the 'id' parameter to recognize special paths as well as for its RESTful support. Now, anyone visiting '/people' will reach our ChatController#people method.
 
 Just like we already discovered, returning a String object (the last line of the `people` method is a String) automatically appends this string to our HTTP response - cool :)
 
-###The Controller - live input and pushing data (WebSockets)
+### The Controller - live input and pushing data (WebSockets)
 
-We are building an advanced application here - this is _not_ another 'hello world' - lets start exploring the advanced stuff.
+We are building an advanced application here - this is _not_ another 'hello world' - let's start exploring the advanced stuff.
 
-####Supporting WebSockets
+#### Supporting WebSockets
 
 To accept WebSockets connections, our controller must define an `on_message(data)` method.
 
-Plezi will recognize this method and allow websocket connections for our controller's path (which is at the root of our application).
+Plezi will recognize this method and allow WebSocket connections for our controller's path (which is at the root of our application).
 
 We will also want to transport some data between the browser (the client) and our server. To do this, we will use [JSON](http://en.wikipedia.org/wiki/JSON), which is really easy to use and is the same format used by socket.io.
 
@@ -208,13 +208,13 @@ def on_message data
 end
 ```
 
-####Pausing for software design - the Chatroom challange
+#### Pausing for software design - the Chatroom challange
 
 To design a chatroom we will need a few things:
 
 1. We will need to force people identify themselves by choosing nicknames - to do this we will define the `on_connect` method to refuse any connections that don't have a nickname.
 2. We will want to make sure these nicknames are unique and don't give a wrong sense of authority (nicknames such as 'admin' should be forbidden) - for now, we will simply collect the nicknames from all the other active connections using the `collect` method and use that in our `on_connect` method.
-3. We will want to push messages we recieve to all the other chatroom members - to do this we will use the `broadcast` method in our `on_message(data)` method.
+3. We will want to push messages we receive to all the other chatroom members - to do this we will use the `broadcast` method in our `on_message(data)` method.
 4. We will also want to tell people when someone left the chatroom - to do this we can define an `on_disconnect` method and use the `broadcast` method in there.
 
 We can use the :id parameter to collect the nickname.
@@ -223,7 +223,7 @@ the :id is an automatic parameter that Plezi appended to our path like already e
 
 We could probably rewrite our route to something like this: `route '/(:id)/(:nickname)', ChatController` (or move the `/people` path out of the controller and use `'/(:nickname)'`)... but why work hard when we don't need to?
 
-####Broadcasting chat (websocket) messages
+#### Broadcasting chat (websocket) messages
 
 When we get a chat message, with `on_message(data)`, we will want to broadcast this message to all  the _other_ ChatController connections.
 
@@ -264,17 +264,17 @@ end
 
 Now that the code is shorter, let's look at that last line - the one that calls `broadcast`
 
-`broadcast` is an interesing Plezi feature that allows us to tell all the _other_ connection to run a method. It is totally asynchroneos, so we don't wait for it to complete.
+`broadcast` is an interesting Plezi feature that allows us to tell all the _other_ connection to run a method. It is totally asynchronous, so we don't wait for it to complete.
 
-Here, we tell all the other websocket instances of our ChatController to run their `_send_message(msg)` method on their own connections - it even passes a message as an argument... but wait, we didn't write the `_send_message(msg)` method yet!
+Here, we tell all the other WebSocket instances of our ChatController to run their `_send_message(msg)` method on their own connections - it even passes a message as an argument... but wait, we didn't write the `_send_message(msg)` method yet!
 
-####The \_send_message method
+#### The \_send_message method
 
 Let's start with the name - why the underscore at the beginning?
 
 Plezi knows that sometimes we will want to create public methods that aren't available as a path - remember the `people` method, it was automatically recognized as an HTTP path...
 
-Plezi allows us to 'exclude' some methods from this auto-recogntion. protected methods and methods starting with an underscore (\_) aren't recognized by the Plezi router.
+Plezi allows us to 'exclude' some methods from this auto-recognition. protected methods and methods starting with an underscore (\_) aren't recognized by the Plezi router.
 
 Since we want the `_send_message` to be called by the `broadcast` method - it must be a public method (otherwise, we will not be able to call it for _other_ connections, only for our own connection).
 
@@ -291,11 +291,11 @@ Did you notice the difference between WebSocket responses and HTTP?
 In WebSockets, we don't automatically send string data (this is an important safeguard) and we must use the `<<` method to add data to the response stream.
 
 
-####Telling people that we left the chatroom
+#### Telling people that we left the chatroom
 
-Another feature we want to put in, is letting people know when someone enters or leaves the chatroom.
+Another feature we want to put in is letting people know when someone enters or leaves the chatroom.
 
-Using the `broadcast` method with the special `on_disconnect` websocket method, makes telling people we left an easy task... 
+Using the `broadcast` method with the special `on_disconnect` WebSocket method makes telling people we left an easy task... 
 
 ```ruby
 def on_disconnect
@@ -315,7 +315,7 @@ def on_disconnect
 end
 ```
 
-####The login process and telling people we're here
+#### The login process and telling people we're here
 
 If we ever write a real chatroom, our login process will look somewhat different - but the following process is good enough for now and it has a lot to teach us...
 
@@ -354,7 +354,7 @@ Hmm.. **collect**? what is the `collect` method? - well, this is a little bit of
 
 We will use `collect` to get an array of all the connected nicknames - we will write the `_ask_nickname` method in just a bit.
 
-Then, if all is good, we will welcome the new connection to our chatroom. We will also tell the new guest who is already connected and broadcast their arrivale to everybody else...:
+Then, if all is good, we will welcome the new connection to our chatroom. We will also tell the new guest who is already connected and broadcast their arrival to everybody else...:
 
 ```ruby
 		message = {from: '', at: Time.now}
@@ -369,13 +369,13 @@ Then, if all is good, we will welcome the new connection to our chatroom. We wil
 		broadcast :_send_message, message.to_json
 ```
 
-Let's make it just a bit shorter, most of the code ins't important enough to worry about readability... we can compact our `if` statement to an inline statement like this:
+Let's make it just a bit shorter, most of the code isn't important enough to worry about readability... we can compact our `if` statement to an inline statement like this:
 
 ```ruby
 		message[:message] = list.empty? ? "You're the first one here." : "#{list[0..-2].join(', ')} #{list[1] ? 'and' : ''} #{list.last} #{list[1] ? 'are' : 'is'} already in the chatroom"
 ```
 
-We will also want to tweek the code a bit, so the nicknames are case insensative...
+We will also want to tweak the code a bit, so the nicknames are case insensitive...
 
 This will be our final `on_connect` method:
 
@@ -404,7 +404,7 @@ def on_connect
 end
 ```
 
-####The \_ask_nickname method
+#### The \_ask_nickname method
 
 Just like the `_send_message` method, this method's name starts with an underscore to make sure it is ignored by the Plezi router.
 
@@ -416,7 +416,7 @@ Since this message is used by the `collect` method to collect information (which
 	end
 ```
 
-###The Complete Ruby Code < (less then) 75 lines
+### The Complete Ruby Code < (less then) 75 lines
 
 This is our complete `mychat.rb` Ruby application code:
 
@@ -478,7 +478,7 @@ class ChatController
 	end
 end
 
-# Using pathname extentions for setting public folder
+# Using pathname extensions for setting public folder
 require 'pathname'
 # set up the Root object for easy path access.
 Root = Pathname.new(File.dirname(__FILE__)).expand_path
@@ -498,17 +498,17 @@ listen service_options
 route '/', ChatController
 ```
 
-##The HTML - a web page with websockets
+## The HTML - a web page with WebSockets
 
-The [official websockets page](https://www.websocket.org) has great info about websockets and some tips about creating web pages with WebSocket features.
+The [official websockets page](https://www.websocket.org) has great info about WebSockets and some tips about creating web pages with WebSocket features.
 
-Since this isn't really a tutorial about HTML, Javascript or CSS, we will make it a very simple web page and explain just a few things about the websocket javascript...
+Since this isn't really a tutorial about HTML, Javascript or CSS, we will make it a very simple web page and explain just a few things about the WebSocket javascript...
 
 ...**this is probably the hardest part in the code** (maybe because it isn't Ruby).
 
 Let us create a new file, and save it at `views/chat.html.erb` - this is our template file and Plezi will find it when we call `render :chat`.
 
-`.erb` files allow us to write HTML like files with Ruby code inside. We could also use Haml (which has a nicer syntax), but for now we will keep things symple... so simple, in fact, we will start with no Ruby code inside.
+`.erb` files allow us to write HTML like files with Ruby code inside. We could also use Haml (which has a nicer syntax), but for now, we will keep things simple... so simple, in fact, we will start with no Ruby code inside.
 
 Copy and paste the following into your `views/chat.html.erb` file - the `views` folder is the one we defined for the `templates` in the Plezi service options - remember?
 
@@ -617,23 +617,23 @@ The CSS is just a bit of styling so the page doesn't look too bad.
 
 The HTML is also very simple. We have one `div` element called `output`, one text input, a status bar (on top) and a submit button (with the word 'Send' / 'Connect').
 
-I will go over some of the JavaScript highlights very quickly, as there are a lot of tutorials out there regarding websockets and javascript.
+I will go over some of the JavaScript highlights very quickly, as there are a lot of tutorials out there regarding WebSockets and javascript.
 
 The main javascript functions we are using are:
 
-* `connect` - this creates a new websockets object. this is fairly simple, even if a bit hard to read. there is a part there where instead of writing `ws://localhost:3000/nickname` we are dynamically producing the same string - it's harder to read but it will work also when we move the webpage to a real domain where the string might end up being `wss://www.mydomain.com/nickname`.
-* `init` - this is a very interesting function that defines all the callbacks we might need for the websocket to actually work. 
+* `connect` - this creates a new WebSocket object. this is fairly simple, even if a bit hard to read. there is a part there where instead of writing `ws://localhost:3000/nickname` we are dynamically producing the same string - it's harder to read but it will work also when we move the webpage to a real domain where the string might end up being `wss://www.mydomain.com/nickname`.
+* `init` - this is a very interesting function that defines all the callbacks we might need for the WebSocket to actually work. 
 * `WriteMessage` - this simple function adds text to the `output` element, adding the different styles as needed.
 * `WriteStatus` - this function is used to update the status line.
-* `update_status` - we use this function to update the status line when the websocket connects and disconnects from the server.
-* `Send` - this simple function sends the data from the input element to the websocket connection.
+* `update_status` - we use this function to update the status line when the WebSocket connects and disconnects from the server.
+* `Send` - this simple function sends the data from the input element to the WebSocket connection.
 
-##Congratulations!
+## Congratulations!
 
 Congratulations! You wrote your first Plezi chatroom :-)
 
 Using this example we discovered that Plezi is a powerful Ruby framework that has easy and native support for both RESTful HTTP and WebSockets.
 
-Plezi allowed us to easily write a very advanced application, while exploring exciting new features and discovering how Plezi could help our workflow.
+Plezi allowed us to easily write a very advanced application while exploring exciting new features and discovering how Plezi could help our workflow.
 
 There's a lot more to explore - enjoy :-)
